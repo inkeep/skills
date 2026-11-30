@@ -61,7 +61,7 @@ const supportAgent = agent({
   subAgents: () => [routerSubAgent, qaSubAgent, orderSubAgent],
   models: {
     base: {
-      model: "anthropic/claude-sonnet-4-5",
+      model: "anthropic/claude-sonnet-4-6",
       providerOptions: {
         temperature: 0.5,
       },

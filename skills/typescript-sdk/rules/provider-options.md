@@ -41,7 +41,7 @@ providerOptions: {
     ```typescript
     models: {
       base: {
-        model: "anthropic/claude-sonnet-4-5",
+        model: "anthropic/claude-sonnet-4-6",
         providerOptions: {
           maxOutputTokens: 4096,
           temperature: 0.7,
@@ -101,12 +101,11 @@ providerOptions: {
     ```typescript
     models: {
       base: {
-        model: "anthropic/claude-sonnet-4-5",
+        model: "anthropic/claude-sonnet-4-6",
         providerOptions: {
           anthropic: {
-            thinking: { type: 'enabled', budgetTokens: 8000 }
-          },
-          temperature: 0.5
+            thinking: { type: "adaptive" }
+          }
         }
       }
     }
@@ -117,9 +116,8 @@ providerOptions: {
     ```json
     {
       "anthropic": {
-        "thinking": { "type": "enabled", "budgetTokens": 8000 }
-      },
-      "temperature": 0.5
+        "thinking": { "type": "adaptive" }
+      }
     }
     ```
   </Tab>
@@ -164,7 +162,7 @@ Each provider exposes reasoning through `providerOptions` (see the examples abov
 * **OpenAI** — `openai.reasoningEffort`
 * **Google** — `google.thinkingConfig.thinkingBudget`
 
-Whether a model reasons **by default** varies by provider and changes as models are updated — check the provider's own reference: [Anthropic extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), [OpenAI reasoning](https://developers.openai.com/api/docs/guides/reasoning), and [Google thinking](https://ai.google.dev/gemini-api/docs/thinking). As a rule of thumb, Anthropic and OpenAI models start with reasoning off (opt-in), while many Google models have it on by default (opt-out). For guidance on *when* to disable reasoning, see [Tuning Agents](/guides/agent-engineering/tuning-agents#control-reasoning).
+Default reasoning behavior varies by model. Claude 5 models and GPT-6.2 Sol reason by default. To reduce reasoning on GPT-6.2 Sol, set `providerOptions.openai.reasoningEffort` to `'low'`. Sol rejects `'none'`. See [Tuning Agents](/guides/agent-engineering/tuning-agents#control-reasoning) and the provider guides for [Anthropic](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), [OpenAI](https://developers.openai.com/api/docs/guides/reasoning), and [Google](https://ai.google.dev/gemini-api/docs/thinking).
 
 **Vercel AI Gateway:**
 
@@ -236,7 +234,7 @@ When `AI_GATEWAY_API_KEY` is set, Anthropic, OpenAI, and Google models are autom
 
 ### Context Window Override
 
-For custom or unlisted models, you can explicitly specify the context window size:
+Inkeep uses a built-in input token limit for supported models. Set `providerOptions.contextWindowSize` to specify the input token limit for a custom model or override a built-in limit.
 
 <Tabs>
   <Tab title="TypeScript">
@@ -245,7 +243,7 @@ For custom or unlisted models, you can explicitly specify the context window siz
       base: {
         model: "custom/my-model",
         providerOptions: {
-          contextWindowSize: 100000,  // Context window in tokens
+          contextWindowSize: 100000,  // Maximum input tokens
           baseURL: "https://api.example.com/v1"
         }
       }
@@ -264,11 +262,7 @@ For custom or unlisted models, you can explicitly specify the context window siz
 </Tabs>
 
 <Note>
-  The `contextWindowSize` option is useful when:
-
-  * Using a custom model not in the built-in registry
-  * The framework incorrectly detects the context window size
-  * You want to artificially limit the context window for testing
-
-  This affects compression triggers and oversized artifact detection (artifacts exceeding 30% of the context window).
+  Automatic compression uses the smaller of the input token limit, including any override, and a fixed 300,000-token budget. An artifact is oversized when it exceeds 30% of the model's input token limit. See [Conversation Memory](/typescript-sdk/memory#how-compression-works) for compression triggers and fallback settings.
 </Note>
+
+Anthropic charges higher rates for [Claude Haiku 5.5 prompts over 100,000 tokens](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing). Set `contextWindowSize` to `100000` on that model to start compression sooner.

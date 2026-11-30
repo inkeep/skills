@@ -18,8 +18,8 @@ export const myAgent = agent({
 
   // Model Settings with summarizer
   models: {
-    base: { model: "anthropic/claude-sonnet-4-5" },
-    summarizer: { model: "anthropic/claude-sonnet-4-5" }, // Model for status updates
+    base: { model: "anthropic/claude-sonnet-4-6" },
+    summarizer: { model: "anthropic/claude-sonnet-4-6" }, // Model for status updates
   },
 
   // Status updates configuration
@@ -57,8 +57,8 @@ export const searchDemo = agent({
   subAgents: () => [searchAgent],
 
   models: {
-    base: { model: "anthropic/claude-sonnet-4-5" },
-    summarizer: { model: "anthropic/claude-sonnet-4-5" },
+    base: { model: "anthropic/claude-sonnet-4-6" },
+    summarizer: { model: "anthropic/claude-sonnet-4-6" },
   },
 
   // Enable status updates
@@ -86,7 +86,7 @@ export const myAgent = agent({
   defaultSubAgent: myAgent,
   subAgents: () => [myAgent],
   models: {
-    summarizer: { model: "anthropic/claude-sonnet-4-5" },
+    summarizer: { model: "anthropic/claude-sonnet-4-6" },
   },
   statusUpdates: {
     numEvents: 3,
@@ -175,7 +175,7 @@ export const myAgent = agent({
   defaultSubAgent: myAgent,
   subAgents: () => [myAgent],
   models: {
-    summarizer: { model: "anthropic/claude-sonnet-4-5" },
+    summarizer: { model: "anthropic/claude-sonnet-4-6" },
   },
   statusUpdates: {
     numEvents: 3,
