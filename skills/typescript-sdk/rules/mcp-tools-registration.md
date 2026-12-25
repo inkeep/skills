@@ -12,6 +12,8 @@ MCP tools connect to external MCP servers, enabling integration with a wide ecos
 
 You need access to an MCP server before you can use its tools. Learn about connecting to Native servers, using Composio, using Gram, or building Custom servers in the [MCP Servers tutorial](/guides/mcp-servers/overview).
 
+Set `serverUrl` to the final endpoint. Use HTTPS for remote servers. A local development server can use HTTP on `localhost`. To protect credentials, Streamable HTTP and SSE clients refuse redirects to a different host or port.
+
 ### Step 2: Register the MCP server as a tool in your agent
 
 ```typescript
